@@ -1512,6 +1512,13 @@ func _ready() -> void:
 func _on_body_entered(body):
 	if body.name == \"Player\":
 		body.set_deferred(\"global_position\", Vector2(body.global_position.x, -1500))
+		await get_tree().physics_frame
+		while not body.is_on_floor():
+			await get_tree().physics_frame
+		_on_touched_floor()
+		
+func _on_touched_floor() -> void:
+	print(\"test\")
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eljyk"]
