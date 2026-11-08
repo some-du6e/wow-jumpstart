@@ -1519,10 +1519,34 @@ func _on_body_entered(body):
 		
 func _on_touched_floor() -> void:
 	print(\"test\")
+	get_tree().current_scene.get_node(\"CanvasLayer\").lose_life()
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eljyk"]
 size = Vector2(3780, 129)
+
+[sub_resource type="GDScript" id="GDScript_j2q8x"]
+script/source = "extends CanvasLayer
+var lifes = 3
+
+@onready var lifeiconnumberthree = $three/TextureRect
+@onready var lifeiconnumbertwo = $two/TextureRect
+@onready var lifeiconnumberone = $one/TextureRect
+
+
+func lose_life():
+	lifes -= 1
+	print(lifes)
+	if lifes == 2:
+		lifeiconnumberthree.modulate = Color(0.6, 0.6, 0.6) 
+	
+	if lifes == 1:
+		lifeiconnumbertwo.modulate = Color(0.6, 0.6, 0.6) 
+		
+	if lifes == 0:
+		# todo
+		pass
+"
 
 [node name="Node" type="Node" unique_id=2020247409]
 
@@ -1557,10 +1581,21 @@ position = Vector2(0, 7.1525574e-07)
 scale = Vector2(8.280761, 0.22706935)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=827636370]
+script = SubResource("GDScript_j2q8x")
 
-[node name="Node2" type="Node" parent="CanvasLayer" unique_id=723852373]
+[node name="one" type="Node" parent="CanvasLayer" unique_id=2039473704]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Node2" unique_id=573393547]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/one" unique_id=371307071]
+anchors_preset = -1
+anchor_right = 0.11100001
+anchor_bottom = 0.19800001
+offset_right = 0.12799072
+offset_bottom = -0.3040161
+texture = ExtResource("1_j2q8x")
+
+[node name="two" type="Node" parent="CanvasLayer" unique_id=723852373]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/two" unique_id=573393547]
 anchors_preset = -1
 anchor_right = 0.11100001
 anchor_bottom = 0.19800001
@@ -1570,19 +1605,9 @@ offset_right = 136.12799
 offset_bottom = 1.6959839
 texture = ExtResource("1_j2q8x")
 
-[node name="Node" type="Node" parent="CanvasLayer" unique_id=2039473704]
+[node name="three" type="Node" parent="CanvasLayer" unique_id=1151644771]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Node" unique_id=371307071]
-anchors_preset = -1
-anchor_right = 0.11100001
-anchor_bottom = 0.19800001
-offset_right = 0.12799072
-offset_bottom = -0.3040161
-texture = ExtResource("1_j2q8x")
-
-[node name="Node3" type="Node" parent="CanvasLayer" unique_id=1151644771]
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Node3" unique_id=917659632]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/three" unique_id=917659632]
 anchors_preset = -1
 anchor_right = 0.11100001
 anchor_bottom = 0.19800001
